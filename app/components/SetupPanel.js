@@ -14,6 +14,10 @@ export default function SetupPanel() {
   const [tel, setTel] = useState(null);
   const [gate, setGate] = useState(null);
   const [tts, setTts] = useState(null);
+  
+  // Phone call state
+  const [phoneToCall, setPhoneToCall] = useState('');
+  const [callingStatus, setCallingStatus] = useState('');
 
   useEffect(() => {
     fetch('/api/chat').then((r) => r.json()).then(setHealth).catch(() => setHealth({ error: true }));
@@ -27,6 +31,27 @@ export default function SetupPanel() {
     open_no_code: 'khula hai — APP_ACCESS_CODE set nahi',
     open_public_demo: 'khula hai — ALLOW_PUBLIC_DEMO=true',
   };
+
+  async function handleTestCall(e) {
+    e.preventDefault();
+    if (!phoneToCall) return;
+    setCallingStatus('Calling...');
+    try {
+      const res = await fetch('/api/telephony', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ to: phoneToCall })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setCallingStatus(`Ring ja rahi hai! (Call ID: ${data.callId || 'unknown'})`);
+      } else {
+        setCallingStatus(`Error: ${data.error}`);
+      }
+    } catch (err) {
+      setCallingStatus(`Error: ${err.message}`);
+    }
+  }
 
   return (
     <div className="panel">
@@ -68,6 +93,25 @@ export default function SetupPanel() {
               : 'band, browser demo mode'}
           </span>
         </div>
+        
+        {tel?.canPlaceCalls && (
+          <div className="sheet-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '8px' }}>
+            <strong>Test Call Lagao (Plivo se)</strong>
+            <form onSubmit={handleTestCall} style={{ display: 'flex', gap: '8px', width: '100%' }}>
+              <input 
+                type="text" 
+                placeholder="Phone number (+91...)" 
+                value={phoneToCall} 
+                onChange={e => setPhoneToCall(e.target.value)} 
+                style={{ flex: 1 }}
+              />
+              <button type="submit" className="btn sm" disabled={!phoneToCall || callingStatus === 'Calling...'}>
+                Call
+              </button>
+            </form>
+            {callingStatus && <span className={callingStatus.startsWith('Error') ? 'muted bad' : 'muted good'}>{callingStatus}</span>}
+          </div>
+        )}
         <div className="sheet-row">
           <span>Dashboard ka taala</span>
           <span>{gate === null ? '…' : GATE_TEXT[gate.mode] || '—'}</span>
