@@ -35,8 +35,8 @@ export async function POST(req) {
 
   // XML response wrapper helper
   const sendPlivoXml = (speechText) => {
-    // Turn handler pe jaane ke liye wahi params
-    const turnUrl = `/api/telephony/turn?businessId=${encodeURIComponent(businessId || '')}&language=${encodeURIComponent(language)}&mode=${encodeURIComponent(mode)}`;
+    // Turn handler pe jaane ke liye wahi params (XML valid rakhne ke liye &amp;)
+    const turnUrl = `/api/telephony/turn?businessId=${encodeURIComponent(businessId || '')}&amp;language=${encodeURIComponent(language)}&amp;mode=${encodeURIComponent(mode)}`;
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <Response>`;
