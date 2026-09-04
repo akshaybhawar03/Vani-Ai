@@ -43,20 +43,19 @@ export async function POST(req) {
   if (!type.includes('application/json')) {
     let businessId = null;
     let langKey = null;
+    let mode = 'inbound';
     try {
       const form = await req.formData();
-      // Answer URL me ?business=clinic&lang=hindi jod sakte ho
       const url = new URL(req.url);
       businessId = url.searchParams.get('business') || form.get('business') || null;
       langKey = url.searchParams.get('lang') || form.get('lang') || null;
+      mode = url.searchParams.get('mode') || form.get('mode') || 'inbound';
     } catch {
       // form parse fail — default se kaam chala lo
     }
 
     const biz = getBusiness(businessId || undefined);
     const lang = getLanguage(langKey || 'hindi');
-    
-    const mode = url.searchParams.get('mode') || form.get('mode') || 'inbound';
 
     return new Response(
       buildAnswerXml({
