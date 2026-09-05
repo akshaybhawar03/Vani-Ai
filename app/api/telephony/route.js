@@ -79,7 +79,12 @@ export async function POST(req) {
 
   if (!body?.to) return Response.json({ error: '"to" (phone number) chahiye.' }, { status: 400 });
 
-  const result = await placeCall({ to: body.to });
+  const result = await placeCall({ 
+    to: body.to,
+    mode: body.mode || 'outbound',
+    businessId: body.businessId,
+    langKey: body.langKey
+  });
   // Compliance/browser mode ko 409 bhejte hain — UI isse "band hai" dikha sakta hai
   return Response.json(result, { status: result.ok ? 200 : result.code === 'bad_number' ? 400 : 409 });
 }

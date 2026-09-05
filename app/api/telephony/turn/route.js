@@ -42,7 +42,11 @@ export async function POST(req) {
 <Response>`;
     
     if (speechText) {
-      xml += `\n  <Speak language="en-IN" voice="WOMAN">${xmlEscape(speechText)}</Speak>`;
+      if (process.env.SARVAM_API_KEY) {
+        xml += `\n  <Play>${baseUrl}/api/telephony/tts?text=${encodeURIComponent(speechText)}&amp;langKey=${encodeURIComponent(language)}</Play>`;
+      } else {
+        xml += `\n  <Speak language="en-IN" voice="WOMAN">${xmlEscape(speechText)}</Speak>`;
+      }
     }
 
     // Har turn ke baad dobara record karo agle turn ke liye
