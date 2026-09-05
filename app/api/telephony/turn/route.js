@@ -132,10 +132,10 @@ export async function POST(req) {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            model: process.env.GROQ_FAST_MODEL || 'llama-3.1-8b-instant',
+            model: process.env.GROQ_FAST_MODEL || process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
             messages: [{ role: 'system', content: systemPrompt }, ...history],
             temperature: 0.65,
-            max_tokens: 300,
+            max_tokens: 500,
             frequency_penalty: 0.35,
             presence_penalty: 0.3
         })
