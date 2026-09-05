@@ -39,7 +39,7 @@ function isOpenPath(pathname) {
  */
 function isProviderWebhook(req) {
   return (
-    req.nextUrl.pathname === '/api/telephony' &&
+    req.nextUrl.pathname.startsWith('/api/telephony') &&
     req.method === 'POST' &&
     !(req.headers.get('content-type') || '').includes('application/json')
   );
