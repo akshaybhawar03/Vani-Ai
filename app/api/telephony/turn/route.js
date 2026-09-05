@@ -35,14 +35,14 @@ export async function POST(req) {
 
   // XML response wrapper helper
   const sendPlivoXml = (speechText) => {
-    // Turn handler pe jaane ke liye wahi params (XML valid rakhne ke liye &amp;)
-    const turnUrl = `/api/telephony/turn?businessId=${encodeURIComponent(businessId || '')}&amp;language=${encodeURIComponent(language)}&amp;mode=${encodeURIComponent(mode)}`;
+    const baseUrl = String(process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '');
+    const turnUrl = `${baseUrl}/api/telephony/turn?businessId=${encodeURIComponent(businessId || '')}&amp;language=${encodeURIComponent(language)}&amp;mode=${encodeURIComponent(mode)}`;
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <Response>`;
     
     if (speechText) {
-      xml += `\n  <Speak language="en-IN" voice="WOMAN">${xmlEscape(speechText)}</Speak>\n  <Wait length="1"/>`;
+      xml += `\n  <Speak language="en-IN" voice="WOMAN">${xmlEscape(speechText)}</Speak>`;
     }
 
     // Har turn ke baad dobara record karo agle turn ke liye
