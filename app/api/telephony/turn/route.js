@@ -42,7 +42,7 @@ export async function POST(req) {
 <Response>`;
     
     if (speechText) {
-      xml += `\n  <Speak language="${xmlEscape(language)}" voice="WOMAN">${xmlEscape(speechText)}</Speak>\n  <Wait length="1"/>`;
+      xml += `\n  <Speak language="en-IN" voice="WOMAN">${xmlEscape(speechText)}</Speak>\n  <Wait length="1"/>`;
     }
 
     // Har turn ke baad dobara record karo agle turn ke liye
