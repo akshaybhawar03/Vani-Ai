@@ -19,8 +19,7 @@ const SARVAM_LANG = {
 };
 
 const SHAPES = [
-  { model: 'bulbul:v2', field: 'text', female: 'anushka', male: 'abhilash' },
-  { model: 'bulbul:v1', field: 'inputs', female: 'meera', male: 'amol' },
+  { model: 'bulbul:v3', field: 'text', female: 'ritu', male: 'aditya' }
 ];
 
 export async function GET(req) {

@@ -42,8 +42,7 @@ const SARVAM_LANG = {
  * waise hi jaise chat route Groq ke models ki list try karta hai.
  */
 const SHAPES = [
-  { model: 'bulbul:v2', field: 'text', female: 'anushka', male: 'abhilash' },
-  { model: 'bulbul:v1', field: 'inputs', female: 'meera', male: 'amol' },
+  { model: 'bulbul:v3', field: 'text', female: 'ritu', male: 'aditya' }
 ];
 
 /** Sarvam ek request me ~500 character leta hai — lambi baat ko todna padta hai */
