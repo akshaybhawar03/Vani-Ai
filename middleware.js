@@ -22,6 +22,7 @@ function isOpenPath(pathname) {
   return (
     pathname === '/login' ||
     pathname === '/api/gate' ||
+    pathname.startsWith('/api/telephony/tts') ||
     pathname.startsWith('/_next') ||
     pathname === '/favicon.ico' ||
     pathname === '/robots.txt'
